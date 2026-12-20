@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" width="800" height="1120">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#f0a6c7"/>
+      <stop offset="100%" stop-color="#6b2f4f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1120" fill="url(#g)"/>
+  <g fill="#ffffff" opacity="0.22">
+    <circle cx="400" cy="330" r="112"/>
+    <path d="M400 466c-118 0-196 75-216 181h432c-20-106-98-181-216-181z"/>
+    <path d="M295 292c-42-29-77-35-77-35s13 35 48 61z"/>
+    <path d="M505 292c42-29 77-35 77-35s-13 35-48 61z"/>
+  </g>
+  <text x="400" y="700" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#ffffff" opacity="0.4">PHOTO COMING SOON</text>
+</svg>

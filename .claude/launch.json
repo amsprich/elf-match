@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "elf-match",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev", "--port", "4729"],
+      "port": 4729
+    }
+  ]
+}
