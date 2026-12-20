@@ -1,5 +1,6 @@
 export type Candidate = {
   id: string;
+  /** First name only — nobody on Elf Match has a last name. */
   name: string;
   age: number;
   distanceMiles: number;
@@ -15,7 +16,6 @@ export type Candidate = {
 export const skeeter = {
   id: "skeeter",
   name: "Skeeter",
-  lastName: "Tinseltoe",
   age: 19,
   location: "North Pole Heights",
   job: "Retired. Gold Cat Statue Magnate.",

@@ -7,7 +7,7 @@ export default function HomePage() {
       <div className="screen-pad">
         <section className="hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={skeeter.photos[0]} alt="Skeeter Tinseltoe" />
+          <img src={skeeter.photos[0]} alt="Skeeter" />
           <div className="hero-grad" />
           <div className="hero-text">
             <h1>

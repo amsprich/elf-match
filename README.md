@@ -1,6 +1,6 @@
 # Elf Match
 
-The North Pole's #1 dating app. Skeeter Tinseltoe is already logged in.
+The North Pole's #1 dating app. Skeeter is already logged in.
 
 ```bash
 pnpm install

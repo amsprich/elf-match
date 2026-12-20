@@ -8,11 +8,11 @@ export default function ProfilePage() {
       <div className="screen-pad">
         <section className="hero">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={skeeter.photos[2]} alt="Skeeter Tinseltoe" />
+          <img src={skeeter.photos[2]} alt="Skeeter" />
           <div className="hero-grad" />
           <div className="hero-text">
             <h1>
-              {skeeter.name} {skeeter.lastName}, {skeeter.age}{" "}
+              {skeeter.name}, {skeeter.age}{" "}
               <span className="verified">✓</span>
             </h1>
             <p>
