@@ -33,14 +33,22 @@ anyway what i'm lookin for iz like, a fine female who will clean my room... n th
 if you do i will buy you like a bunch of girl stuff. purses and gold earings and things`,
 
   lookingFor: "a fine female that will clean my room",
-  offers: ["unlimited girl stuff", "the gold cat money", "i'll leave you alone mostly"],
+  offers: ["money"],
   stats: [
-    { label: "net worth", value: "$4.2M (gold cats)" },
+    { label: "net worth", value: "$52.8M" },
     { label: "K/D ratio", value: "1.04" },
     { label: "room status", value: "nasty" },
     { label: "chores done", value: "0" },
   ],
-  interests: ["Warzone", "Energy Drinks", "Gold Cats", "Not Working", "Monster Trucks", "Naps"],
+  interests: [
+    "Playing Video Games",
+    "Not Working",
+    "Not Cleaning",
+    "Energy Drinks",
+    "Netflix",
+    "Sleeping",
+    "Gaming",
+  ],
 };
 
 export const candidates: Candidate[] = [
