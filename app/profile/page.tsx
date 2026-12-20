@@ -65,7 +65,7 @@ export default function ProfilePage() {
 
         <div className="banner">
           <strong>Verified elf.</strong> Income verified by Pole Trust &amp;
-          Savings. Source of funds: antique gold cat statues (4,118 units).
+          Savings. Source of funds: handmade gold cat statues, sold direct (4,118 units).
         </div>
       </div>
     </main>

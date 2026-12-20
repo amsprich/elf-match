@@ -26,13 +26,12 @@ export const skeeter = {
     "/skeeter/skeeter-rooftop.png",
   ],
   tagline: "dude i literally have like millions of dollars bro",
-  bio: `ok so like, basically bro, i used to just be a regular elf doing the whole toy thing, but then dude i found out people will pay INSANE money for these gold cat statues, like my grandma had a bunch in her attic and i sold em and now i have like, millions dude. millions.
+  bio: `ok so like, basically, i used to just be a regular elf, chill'n my crib doing my thing, but den bro i found out people will pay INSANE money for like these gold cat statues I made, and i sold dem all on my website and now i have like millions bro
 
-so like, i'm not braggin bro but i do not work anymore. i play Warzone like 14 hours a day, that's just my life now dude.
+anyway what i'm lookin for iz like, a fine female who will clean my room... n that's it dude. like my room is like totally NASTY, n ders totally energy drink cans all over da place and some popcorn and some fruit roll up and like you probably wont even see da floor dude. and like, and I don't wanna do it... so like it'd be super chill if you could just do it me
 
-anyway what i'm lookin for is like, a fine female elf who will clean my room. that's it bro. like my room is NASTY, there's energy drink cans everywhere and i genuinely cannot see the floor dude. and like, i'm not gonna clean it bro, i have millions.
+if you do i will buy you like a bunch of girl stuff. purses and gold earings and things`,
 
-in exchange i will buy you a bunch of girl stuff. like whatever girl stuff is, bro, i'll buy all of it. purses and the little candles and stuff. just say the word dude.`,
   lookingFor: "a fine female that will clean my room",
   offers: ["unlimited girl stuff", "the gold cat money", "i'll leave you alone mostly"],
   stats: [

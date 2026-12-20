@@ -4,7 +4,7 @@
     {
       "name": "elf-match",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["dev", "--port", "4729"],
+      "runtimeArgs": ["dev"],
       "port": 4729
     }
   ]
