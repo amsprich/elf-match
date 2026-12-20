@@ -1,3 +1,4 @@
+import ProfilePhotos from "@/components/ProfilePhotos";
 import { skeeter } from "@/lib/data";
 
 export const metadata = { title: "Skeeter — Elf Match" };
@@ -6,27 +7,13 @@ export default function ProfilePage() {
   return (
     <main className="screen">
       <div className="screen-pad">
-        <section className="hero">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={skeeter.photos[2]} alt="Skeeter" />
-          <div className="hero-grad" />
-          <div className="hero-text">
-            <h1>
-              {skeeter.name}, {skeeter.age}{" "}
-              <span className="verified">✓</span>
-            </h1>
-            <p>
-              {skeeter.job} · {skeeter.location}
-            </p>
-          </div>
-        </section>
-
-        <div className="gallery">
-          {skeeter.photos.map((src) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={src} alt="Skeeter" key={src} />
-          ))}
-        </div>
+        <ProfilePhotos
+          photos={skeeter.photos}
+          heroIndex={2}
+          name={skeeter.name}
+          age={skeeter.age}
+          meta={`${skeeter.job} · ${skeeter.location}`}
+        />
 
         <p className="section-title">About me</p>
         <p className="bio-text">{skeeter.bio}</p>

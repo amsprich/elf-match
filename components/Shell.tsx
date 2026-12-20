@@ -19,6 +19,23 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const { liked, ready } = useMatches();
   const inChat = pathname.startsWith("/chat/");
 
+  // The admin screens are a tool, not the app: no phone chrome, no tab bar.
+  if (pathname.startsWith("/admin")) {
+    return (
+      <div className="admin-wrap">
+        <header className="admin-bar">
+          <Link href="/admin/messages" className="wordmark">
+            Elf Match <span className="admin-chip">admin</span>
+          </Link>
+          <Link href="/" className="ghost-btn">
+            Back to the app
+          </Link>
+        </header>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <div className="frame-wrap">
       <div className="frame">

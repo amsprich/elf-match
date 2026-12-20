@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { candidates, skeeter, type Candidate } from "@/lib/data";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { deck, skeeter, type Candidate } from "@/lib/data";
 import { useMatches } from "@/components/MatchStore";
 import Photo from "@/components/Photo";
 import { HeartSolid, StarIcon, XIcon } from "@/components/icons";
@@ -12,16 +12,32 @@ const THRESHOLD = 110;
 type Drag = { x: number; y: number; dragging: boolean };
 
 export default function SwipeDeck() {
-  const { liked, passed, ready, like, pass, reset } = useMatches();
+  const { liked, passed, ready, like, pass, newLap, reset } = useMatches();
   const [drag, setDrag] = useState<Drag>({ x: 0, y: 0, dragging: false });
   const [flyOff, setFlyOff] = useState<"left" | "right" | null>(null);
   const [matched, setMatched] = useState<Candidate | null>(null);
   const startRef = useRef<{ x: number; y: number } | null>(null);
 
-  const queue = useMemo(
-    () => candidates.filter((c) => !liked.includes(c.id) && !passed.includes(c.id)),
-    [liked, passed]
+  // Everyone still in play. A match leaves the deck for good; a pass only
+  // steps her aside until the lap is up.
+  const available = useMemo(
+    // `deck` sets the order, with Sleighla seventh. She is a normal swipe
+    // like everyone else — her messages are only waiting for him if he
+    // swipes right.
+    () => deck.filter((c) => !liked.includes(c.id)),
+    [liked]
   );
+
+  const queue = useMemo(
+    () => available.filter((c) => !passed.includes(c.id)),
+    [available, passed]
+  );
+
+  // Out of fresh elves but not out of elves: deal the passed ones again, so
+  // the deck never truly empties and the kids can keep swiping.
+  useEffect(() => {
+    if (ready && queue.length === 0 && available.length > 0) newLap();
+  }, [ready, queue.length, available.length, newLap]);
 
   const top = queue[0];
   const next = queue[1];
@@ -32,7 +48,7 @@ export default function SwipeDeck() {
       setFlyOff(dir);
       window.setTimeout(() => {
         if (dir === "right") {
-          like(top.id, top.opener);
+          like(top.id);
           setMatched(top);
         } else {
           pass(top.id);
