@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { skeeter } from "@/lib/data";
+import { deck, skeeter } from "@/lib/data";
 
 export default function HomePage() {
   return (
@@ -20,7 +20,9 @@ export default function HomePage() {
         <Link href="/swipe" className="cta">
           Find Matches
         </Link>
-        <p className="cta-sub">10 female elves near {skeeter.location}</p>
+        <p className="cta-sub">
+          {deck.length} female elves near {skeeter.location}
+        </p>
 
         <div className="stat-grid">
           {skeeter.stats.map((s) => (

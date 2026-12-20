@@ -135,6 +135,10 @@ The admin screens skip the app's phone chrome — see the `/admin` branch in
 > **No password.** Anyone who knows the URL can read and write these messages.
 > Fine on localhost; think about it before sharing a deployed link.
 
+To answer the chats on a schedule instead of by hand, see
+[`REPLYING.md`](REPLYING.md) — a runbook for an unattended job that finds the
+elves waiting on a reply and writes back as them. It leaves Sleighla alone.
+
 ## Sleighla
 
 She is the seventh card in the swipe deck — far enough in to feel like a find,
@@ -172,6 +176,40 @@ the tap-to-enlarge lightbox still looks sharp. To add another elf, convert her
 the same way and add an entry to `candidates`.
 
 Portrait, roughly 4:5 or taller, is what the card is built for.
+
+## Installing it on a device
+
+Elf Match is installable, so it goes on the home screen and opens full screen
+with no address bar and no tabs — a browser, but it does not look like one.
+
+**On Android:** open it in Chrome and take **Install app** from the ⋮ menu.
+
+**On iPad or iPhone:** open it in Safari, tap Share, then **Add to Home
+Screen**. It has to be Safari; Chrome on iOS cannot install it.
+
+That needs two things, both already here:
+
+- [`app/manifest.ts`](app/manifest.ts) — name, icons, and `display:
+  "standalone"`, which is the field that drops the browser chrome. Next serves
+  it at `/manifest.webmanifest`, and gives the icon a long-press menu for Swipe
+  and Matches. It sets no `orientation`, so the app rotates with the device.
+- [`app/layout.tsx`](app/layout.tsx) — the manifest link and the apple tags.
+  iOS ignores the manifest, so `apple-mobile-web-app-capable` is what makes it
+  open full screen there; Next only emits the standardised name, so that one is
+  set by hand.
+
+There is deliberately no service worker. Chrome stopped requiring one to
+install, and the app talks to MockAPI for every like and message, so it needs
+the network anyway — a cache would only risk showing a stale thread.
+
+### The icon
+
+[`public/icons/icon.svg`](public/icons/icon.svg) is the source: a heart in an
+elf hat, in the app's own red, green and gold. The PNGs beside it came from it
+with `qlmanage -t -s 1024 -o . icon.svg` and `sips -z <size> <size>`. The
+`-maskable` pair is the same drawing shrunk into the middle 80%, because
+Android crops the icon to the launcher's shape and would otherwise trim the
+bell off the hat.
 
 ## Log out
 
